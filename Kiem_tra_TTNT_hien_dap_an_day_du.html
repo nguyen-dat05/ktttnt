@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kiểm tra trắc nghiệm TTNT</title>
+<meta name="claude:search" content="Bài kiểm tra trắc nghiệm môn Trí tuệ nhân tạo: rút ngẫu nhiên 50 câu (10 chọn đáp án, 20 điền từ, 20 nối), xáo đáp án, giới hạn 30 phút và 2 lần làm, cảnh báo khi rời màn hình. Giao diện sáng, một cột, có đồng hồ đếm ngược và bảng điểm sau khi nộp.">
+<style>
+:root{--bg:#070d22;--card:#0f1a3d;--card2:#13224d;--ink:#eaf0ff;--mut:#9fb0dc;--line:#24376f;--pri:#4cb4ff;--pri2:#82ccff;--ok:#4fe0b0;--okbg:#0d3a35;--bad:#ff8c7d;--badbg:#401c2a;--warn:#ffc66b;--warnbg:#3a2f12;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 20% -10%,#14275e 0%,transparent 60%),var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:20px 16px 80px}
+h1{font-size:1.5rem;margin:.2em 0 .1em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:14px 0}
+.mut{color:var(--mut)}
+label.f{display:block;font-weight:600;margin:12px 0 4px}
+input[type=text]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--bg);color:var(--ink)}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--pri);background:linear-gradient(135deg,#2d7be0,#4cb4ff);color:#04112e;padding:10px 22px;font-weight:700}
+button:hover{filter:brightness(1.1)}button:disabled{opacity:.5;cursor:not-allowed}
+button.sec{background:transparent;color:var(--pri)}
+h1{background:linear-gradient(90deg,#fff,#82ccff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.grp{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px 14px 4px;margin:14px 0}
+.grp h3{margin:0 0 8px;font-size:1rem;color:var(--pri2)}
+.bl{background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin-bottom:10px}
+.bl b{color:var(--pri)}.bl div{margin:3px 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip{position:relative;cursor:pointer}.chip input{position:absolute;opacity:0}
+.chip span{display:inline-flex;width:42px;height:42px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;font-weight:700;background:var(--card)}
+.chip input:checked+span{background:var(--pri);color:#04112e;border-color:var(--pri)}
+.chip input:focus-visible+span{outline:2px solid var(--pri2)}
+ul.rules{padding-left:20px;margin:8px 0}ul.rules li{margin:5px 0}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--warnbg);color:var(--warn);font-weight:600;font-size:.85rem}
+#bar{position:sticky;top:0;z-index:5;background:rgba(15,26,61,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+#bar .t{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.2rem}
+#bar .t.low{color:var(--bad)}
+.prog{flex:1;min-width:120px;height:8px;background:var(--line);border-radius:6px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--pri);width:0}
+.part{font-weight:700;color:var(--pri);margin:26px 0 4px;font-size:1.1rem;border-bottom:2px solid var(--pri);padding-bottom:4px}
+.grp .q{background:var(--card);margin:10px 0}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.q .n{font-weight:700;color:var(--pri)}
+.hint{font-size:.88rem;color:var(--mut);margin:2px 0 6px;font-style:italic}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;margin:5px 0;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.opt:hover{border-color:var(--pri)}.opt input{margin-top:5px;flex:none}
+.opt.sel{border-color:var(--pri);background:rgba(76,180,255,.14)}
+input[type=text].blank{width:min(200px,56vw);display:inline-block;padding:2px 6px;margin:0 4px;border:0;border-bottom:2px solid var(--pri);border-radius:0;background:transparent;vertical-align:baseline}
+.q.ok{border-color:var(--ok)}.q.bad{border-color:var(--bad)}
+.rv{margin-top:8px;padding:8px 10px;border-radius:8px;font-size:.93rem}
+.rv.ok{background:var(--okbg);color:var(--ok)}.rv.bad{background:var(--badbg);color:var(--bad)}
+.modal{position:fixed;inset:0;background:rgba(10,12,30,.6);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+.modal.on{display:flex}.modal .box{background:var(--card);border-radius:16px;padding:24px;max-width:460px;width:100%;border:2px solid var(--bad)}
+.score{font-size:3rem;font-weight:800;color:var(--pri);line-height:1}
+table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div id="bar" class="hidden"><span id="who" class="mut"></span><span class="t" id="clock">30:00</span><div class="prog"><i id="pg"></i></div><span id="cnt" class="mut"></span><span id="vio" class="pill">Vi phạm: 0/2</span></div>
+<div class="wrap">
+
+<section id="sHome">
+  <h1>Kiểm tra trắc nghiệm Trí tuệ nhân tạo</h1>
+  <p class="mut">50 câu rút ngẫu nhiên từ kho 74 câu · 30 phút · tối đa 2 lần làm</p>
+  <div class="card">
+    <div id="homeMsg" class="mut">Đang kết nối tài khoản…</div>
+    <div id="homeForm" class="hidden">
+      <label class="f" for="inName">Họ và tên</label><input type="text" id="inName" autocomplete="name" maxlength="60">
+      <label class="f" for="inCls">Lớp / Mã sinh viên</label><input type="text" id="inCls" maxlength="40">
+      <div id="attInfo" class="mut" style="margin-top:12px"></div>
+      <ul class="rules">
+        <li>Đề gồm <b>10 câu</b> chọn một đáp án, <b>20 câu</b> điền từ, <b>20 câu</b> nối đáp án (mỗi câu 0,2 điểm, tổng 10 điểm).</li>
+        <li>Thời gian tối đa <b>30 phút</b>; hết giờ bài tự động nộp.</li>
+        <li>Mỗi tài khoản chỉ được làm <b>tối đa 2 lần</b>. Lần làm được tính ngay khi bấm “Bắt đầu”.</li>
+        <li><b>Không rời khỏi màn hình bài thi</b> (chuyển tab, chuyển cửa sổ). Vi phạm lần 1: cảnh báo và <b>trừ 10%</b> số điểm tối đa (1 điểm). Vi phạm lần 2: <b>bài bị nộp ngay</b> và trừ thêm 10%.</li>
+        <li>Điền từ: gõ ngắn gọn, không cần phân biệt hoa/thường.</li>
+      </ul>
+      <div class="row"><button id="btnStart">Bắt đầu làm bài</button><button id="btnResume" class="hidden">Tiếp tục bài đang làm</button></div>
+    </div>
+    <div id="prev" class="hidden"></div>
+  </div>
+  <div id="teacher" class="card hidden"><b>Bảng điểm (dành cho giáo viên)</b><div id="tbl" class="mut" style="margin-top:8px;overflow:auto">Đang tải…</div></div>
+</section>
+
+<section id="sTest" class="hidden">
+  <div id="paper"></div>
+  <div class="row"><button id="btnSubmit">Nộp bài</button><span class="mut" id="unans" style="align-self:center"></span></div>
+</section>
+
+<section id="sResult" class="hidden"></section>
+</div>
+
+<div class="modal" id="mdWarn"><div class="box"><h2 style="margin:0 0 8px;color:var(--bad)">⚠ Cảnh báo vi phạm</h2><p id="warnTxt"></p><button id="btnWarnOk">Tôi đã hiểu, quay lại làm bài</button></div></div>
+<div class="modal" id="mdConfirm"><div class="box" style="border-color:var(--pri)"><h2 style="margin:0 0 8px">Nộp bài?</h2><p id="confTxt"></p><div class="row"><button id="btnYes">Nộp bài</button><button id="btnNo" class="sec">Làm tiếp</button></div></div></div>
+
+<script>
+const BANK={"mcq":[{"id":"M1","q":"Trong thuật toán tìm kiếm theo chiều rộng (BFS), danh sách chờ phát triển L hoạt động theo kiểu nào?","o":["Ngăn xếp (Stack – LIFO)","Hàng đợi (Queue – FIFO)","Hàng đợi ưu tiên theo chi phí","Danh sách ngẫu nhiên"],"a":1,"e":"BFS phát triển trạng thái sinh ra trước nên L là hàng đợi.","n":1},{"id":"M2","q":"Độ phức tạp không gian của DFS (nhân tố nhánh b, độ sâu d) là:","o":["O(b^d)","O(b×d)","O(d^b)","O(b+d)"],"a":1,"e":"DFS chỉ lưu một nhánh hiện tại và các nút anh em chưa duyệt, cỡ b×d.","n":2},{"id":"M3","q":"Tìm kiếm sâu lặp (IDDFS) có đặc điểm nào sau đây?","o":["Chỉ là DFS thông thường, không đầy đủ","Dùng hàm heuristic để dẫn hướng","Kết hợp tính đầy đủ, tối ưu của BFS với bộ nhớ thấp của DFS","Luôn nhanh hơn BFS trong mọi trường hợp"],"a":2,"e":"IDDFS lặp DFS với giới hạn độ sâu tăng dần.","n":3},{"id":"M4","q":"Trên đồ thị không trọng số, chiến lược nào KHÔNG đảm bảo tìm được đường đi ngắn nhất?","o":["DFS","BFS","IDDFS","Cả ba đều đảm bảo"],"a":0,"e":"DFS có thể đi sâu vào nhánh dài trước khi gặp đích.","n":4},{"id":"M5","q":"Công thức P ⇒ Q tương đương với:","o":["P ∧ ¬Q","¬P ∧ Q","P ∨ ¬Q","¬P ∨ Q"],"a":3,"e":"Luật kéo theo: P ⇒ Q ≡ ¬P ∨ Q.","n":5},{"id":"M6","q":"Theo luật De Morgan, ¬(A ∨ B) tương đương với:","o":["¬A ∨ ¬B","¬A ∧ ¬B","A ∧ B","A ∨ B"],"a":1,"e":"Phủ định của tuyển là hội của các phủ định.","n":6},{"id":"M7","q":"Hệ chuyên gia MYCIN (chẩn đoán nhiễm khuẩn máu) sử dụng chủ yếu chiến lược suy diễn nào?","o":["Suy diễn tiến","Suy diễn ngẫu nhiên","Suy diễn lùi","Không dùng suy diễn"],"a":2,"e":"MYCIN đi từ giả thuyết bệnh, hỏi thêm triệu chứng để kiểm chứng.","n":7},{"id":"M8","q":"Công thức ¬∀x P(x) tương đương với:","o":["∃x ¬P(x)","∀x ¬P(x)","∃x P(x)","¬∃x ¬P(x)"],"a":0,"e":"Phủ định lượng từ ∀ chuyển thành ∃ với vị từ bị phủ định.","n":8},{"id":"M9","q":"Công thức nào biểu diễn đúng câu “Mọi sinh viên đều đăng ký ít nhất một môn học”?","o":["∃x ∀y (Student(x) ∧ Enroll(x,y))","∀x ∀y (Student(x) ∧ Enroll(x,y))","∃x ∃y (Student(x) ∧ Enroll(x,y))","∀x (Student(x) ⇒ ∃y (Course(y) ∧ Enroll(x,y)))"],"a":3,"e":"∀ đi với ⇒, ∃ đi với ∧.","n":9},{"id":"M10","q":"Kỹ thuật thay lượng từ ∃ bằng hằng hoặc hàm phụ thuộc các biến ∀ đứng trước gọi là:","o":["Hợp nhất (Unification)","Phân giải (Resolution)","Skolem hóa","Rút gọn vế trái"],"a":2,"e":"Hàm/hằng thay thế gọi là hàm/hằng Skolem.","n":10},{"id":"M11","q":"Bước đầu tiên của chứng minh bác bỏ bằng luật phân giải là:","o":["Tìm câu rỗng","Thêm phủ định của điều cần chứng minh vào KB","Áp dụng Modus Ponens","Xóa các luật thừa"],"a":1,"e":"Sau đó chuẩn hóa CNF rồi phân giải.","n":11},{"id":"M12","q":"Khi quá trình phân giải sinh ra câu rỗng (□), ta kết luận:","o":["Có mâu thuẫn, điều cần chứng minh là hệ quả logic của KB","KB thỏa được, điều cần chứng minh sai","Cần bổ sung thêm luật vào KB","Có một luật bị thừa"],"a":0,"e":"KB ∧ ¬α mâu thuẫn ⇒ KB ⊨ α.","n":12},{"id":"M13","q":"Suy diễn tiến (Forward Chaining) xuất phát từ:","o":["Mục tiêu cần chứng minh","Câu rỗng","Luật cuối cùng trong KB","Các sự kiện đã biết"],"a":3,"e":"Từ sự kiện, áp dụng luật để sinh sự kiện mới.","n":13},{"id":"M14","q":"Suy diễn lùi (Backward Chaining) còn được gọi là chiến lược:","o":["Data-driven","Event-driven","Goal-driven","Random-driven"],"a":2,"e":"Xuất phát từ giả thuyết/mục tiêu.","n":14},{"id":"M15","q":"Theo phương pháp Quinlan, thuộc tính được chọn để phân hoạch là thuộc tính:","o":["Có ít giá trị nhất","Có nhiều vector đơn vị nhất","Đứng đầu bảng dữ liệu","Có giá trị số lớn nhất"],"a":1,"e":"Vector đơn vị nghĩa là nhóm không còn lẫn lộn kết quả.","n":15},{"id":"M16","q":"Đầu ra của một nơ-ron nhân tạo được tính theo công thức:","o":["y = f(Σ wᵢxᵢ + b)","y = Σ xᵢ","y = f(Σ xᵢ) − b","y = w × b"],"a":0,"e":"Tổng có trọng số cộng bias rồi qua hàm kích hoạt.","n":16},{"id":"M17","q":"Mục đích của lan truyền ngược (backpropagation) là:","o":["Sinh thêm dữ liệu huấn luyện","Chuyển thuộc tính thành số","Chọn số lớp ẩn","Lan truyền sai số ngược để cập nhật trọng số"],"a":3,"e":"Kết hợp với Gradient Descent để giảm sai số.","n":17},{"id":"M18","q":"Để dự đoán xác suất trong khoảng (0; 1) cho bài toán phân loại nhị phân, lớp ra thường dùng hàm kích hoạt:","o":["ReLU","Hàm tuyến tính","Sigmoid","Tanh"],"a":2,"e":"Sigmoid cho đầu ra trong (0; 1).","n":18},{"id":"M19","q":"Luật r trong tập luật R được gọi là luật thừa nếu:","o":["Có thể suy ra từ các luật còn lại trong R","Có nhiều hơn 2 điều kiện","Mâu thuẫn với cơ sở sự kiện","Chưa từng được sử dụng"],"a":0,"e":"Kiểm tra bằng bao đóng trên R \\ {r}.","n":19},{"id":"M20","q":"Thêm luật mới r: X → Y vào R gây vòng lặp khi:","o":["Y ∈ (X)_R","X ∈ (Y)_R","¬Y ∈ (X)_R","X = Y"],"a":1,"e":"Từ Y suy ngược lại được X thì khép thành vòng.","n":20}],"fill":[{"id":"F21","q":"Trong BFS, danh sách L hoạt động như một ______ (FIFO).","disp":"hàng đợi (Queue)","acc":["hàng đợi","queue"],"n":21},{"id":"F22","q":"Trong DFS, danh sách L hoạt động như một ______ (LIFO).","disp":"ngăn xếp (Stack)","acc":["ngăn xếp","stack"],"n":22},{"id":"F23","q":"Độ phức tạp thời gian của BFS là O(______).","disp":"b^d","acc":["b^d","bᵈ","b^(d)","b**d"],"n":23},{"id":"F24","q":"IDDFS chạy DFS với giới hạn độ sâu tăng dần 0, 1, 2, … cho đến khi ______.","disp":"tìm thấy nghiệm","acc":["tìm thấy nghiệm","tìm được nghiệm","thấy nghiệm","tìm thấy lời giải","tìm được lời giải","tìm thấy đích","gặp đích"],"n":24},{"id":"F25","q":"Một trạng thái được sinh ra nhiều lần trong cây tìm kiếm gọi là trạng thái ______.","disp":"lặp","acc":["lặp","lặp lại","trùng lặp"],"n":25},{"id":"F26","q":"Phép toán có độ ưu tiên cao nhất trong logic mệnh đề là phép ______.","disp":"phủ định (¬)","acc":["phủ định","¬","not"],"n":26},{"id":"F27","q":"P ⇔ Q ≡ (P ⇒ Q) ∧ (______).","disp":"Q ⇒ P","acc":["q⇒p","q=>p","q->p"],"n":27},{"id":"F28","q":"Dạng chuẩn CNF là ______ của các câu tuyển (clause).","disp":"hội","acc":["hội","and","∧"],"n":28},{"id":"F29","q":"Ký hiệu ∃ được gọi là lượng từ ______.","disp":"tồn tại","acc":["tồn tại"],"n":29},{"id":"F31","q":"Việc thay biến ∃ bằng hằng/hàm phụ thuộc các biến ∀ đứng trước gọi là ______ hóa.","disp":"Skolem","acc":["skolem"],"n":31},{"id":"F32","q":"Chứng minh bác bỏ: thêm ______ của kết luận cần chứng minh vào cơ sở tri thức.","disp":"phủ định","acc":["phủ định","¬"],"n":32},{"id":"F33","q":"Nếu phân giải sinh ra câu ______ (□) thì kết luận được chứng minh.","disp":"rỗng","acc":["rỗng","câu rỗng","empty"],"n":33},{"id":"F35","q":"Suy diễn tiến còn gọi là chiến lược hướng ______ (data-driven).","disp":"dữ liệu","acc":["dữ liệu","data"],"n":35},{"id":"F36","q":"Suy diễn lùi xuất phát từ ______ (mục tiêu) cần chứng minh.","disp":"giả thuyết","acc":["giả thuyết","mục tiêu","goal"],"n":36},{"id":"F37","q":"Suy diễn tiến dừng khi không còn luật nào sinh ra sự kiện ______.","disp":"mới","acc":["mới"],"n":37},{"id":"F38","q":"Trong học có giám sát, mỗi ví dụ học gồm mô tả và ______ lớp.","disp":"nhãn","acc":["nhãn","label"],"n":38},{"id":"F39","q":"Bài toán chia dữ liệu không có nhãn thành các nhóm gọi là bài toán ______ (Clustering).","disp":"phân cụm","acc":["phân cụm","clustering","cluster"],"n":39},{"id":"F40","q":"Trong phương pháp Quinlan, thuộc tính được chọn là thuộc tính có nhiều vector ______ nhất.","disp":"đơn vị","acc":["đơn vị","unit"],"n":40},{"id":"F41","q":"Trong z = w₁x₁ + … + wₙxₙ + b, đại lượng b gọi là ______ (độ lệch).","disp":"bias","acc":["bias","độ lệch"],"n":41},{"id":"F42","q":"Lan truyền ______ là quá trình dữ liệu đi từ lớp vào qua các lớp ẩn tới lớp ra.","disp":"tiến","acc":["tiến","forward"],"n":42},{"id":"F43","q":"Một lượt cho mạng học qua toàn bộ tập huấn luyện gọi là một ______.","disp":"epoch","acc":["epoch","epochs"],"n":43},{"id":"F45","q":"Luật r là thừa nếu vế phải của r thuộc ______ của vế trái r tính trên R \\ {r}.","disp":"bao đóng","acc":["bao đóng","closure"],"n":45},{"id":"F47","q":"Thêm luật mới X → Y gây vòng lặp nếu X ∈ (______)_R.","disp":"Y","acc":["y"],"n":47},{"id":"F48","q":"Hệ chuyên gia tách biệt cơ sở tri thức với ______ suy diễn.","disp":"động cơ (Inference Engine)","acc":["động cơ","động cơ suy diễn","inference engine"],"n":48}],"match":[{"id":"T51","g":0,"title":"Nhóm 1 — Chiến lược tìm kiếm","a":"BFS","b":"Tìm được đường đi ngắn nhất (đồ thị không trọng số) nhưng tốn bộ nhớ O(b^d)","opts":["Tìm được đường đi ngắn nhất (đồ thị không trọng số) nhưng tốn bộ nhớ O(b^d)","Tiết kiệm bộ nhớ O(b×d) nhưng không đảm bảo đường đi ngắn nhất","Lặp DFS với giới hạn độ sâu tăng dần, kết hợp ưu điểm BFS và DFS","Một trạng thái bị sinh ra nhiều lần, cần kiểm tra trước khi thêm vào L","Không dùng thông tin hướng dẫn nào ngoài cấu trúc không gian trạng thái"],"ans":0,"n":51},{"id":"T52","g":0,"title":"Nhóm 1 — Chiến lược tìm kiếm","a":"DFS","b":"Tiết kiệm bộ nhớ O(b×d) nhưng không đảm bảo đường đi ngắn nhất","opts":["Tìm được đường đi ngắn nhất (đồ thị không trọng số) nhưng tốn bộ nhớ O(b^d)","Tiết kiệm bộ nhớ O(b×d) nhưng không đảm bảo đường đi ngắn nhất","Lặp DFS với giới hạn độ sâu tăng dần, kết hợp ưu điểm BFS và DFS","Một trạng thái bị sinh ra nhiều lần, cần kiểm tra trước khi thêm vào L","Không dùng thông tin hướng dẫn nào ngoài cấu trúc không gian trạng thái"],"ans":1,"n":52},{"id":"T53","g":0,"title":"Nhóm 1 — Chiến lược tìm kiếm","a":"IDDFS","b":"Lặp DFS với giới hạn độ sâu tăng dần, kết hợp ưu điểm BFS và DFS","opts":["Tìm được đường đi ngắn nhất (đồ thị không trọng số) nhưng tốn bộ nhớ O(b^d)","Tiết kiệm bộ nhớ O(b×d) nhưng không đảm bảo đường đi ngắn nhất","Lặp DFS với giới hạn độ sâu tăng dần, kết hợp ưu điểm BFS và DFS","Một trạng thái bị sinh ra nhiều lần, cần kiểm tra trước khi thêm vào L","Không dùng thông tin hướng dẫn nào ngoài cấu trúc không gian trạng thái"],"ans":2,"n":53},{"id":"T54","g":0,"title":"Nhóm 1 — Chiến lược tìm kiếm","a":"Trạng thái lặp","b":"Một trạng thái bị sinh ra nhiều lần, cần kiểm tra trước khi thêm vào L","opts":["Tìm được đường đi ngắn nhất (đồ thị không trọng số) nhưng tốn bộ nhớ O(b^d)","Tiết kiệm bộ nhớ O(b×d) nhưng không đảm bảo đường đi ngắn nhất","Lặp DFS với giới hạn độ sâu tăng dần, kết hợp ưu điểm BFS và DFS","Một trạng thái bị sinh ra nhiều lần, cần kiểm tra trước khi thêm vào L","Không dùng thông tin hướng dẫn nào ngoài cấu trúc không gian trạng thái"],"ans":3,"n":54},{"id":"T55","g":0,"title":"Nhóm 1 — Chiến lược tìm kiếm","a":"Tìm kiếm mù","b":"Không dùng thông tin hướng dẫn nào ngoài cấu trúc không gian trạng thái","opts":["Tìm được đường đi ngắn nhất (đồ thị không trọng số) nhưng tốn bộ nhớ O(b^d)","Tiết kiệm bộ nhớ O(b×d) nhưng không đảm bảo đường đi ngắn nhất","Lặp DFS với giới hạn độ sâu tăng dần, kết hợp ưu điểm BFS và DFS","Một trạng thái bị sinh ra nhiều lần, cần kiểm tra trước khi thêm vào L","Không dùng thông tin hướng dẫn nào ngoài cấu trúc không gian trạng thái"],"ans":4,"n":55},{"id":"T56","g":1,"title":"Nhóm 2 — Luật biến đổi tương đương (logic mệnh đề)","a":"¬(P ∧ Q) ≡ ¬P ∨ ¬Q","b":"Luật De Morgan","opts":["Luật De Morgan","Luật kéo theo","Luật phân phối","Luật phủ định kép","Luật phần tử bù"],"ans":0,"n":56},{"id":"T57","g":1,"title":"Nhóm 2 — Luật biến đổi tương đương (logic mệnh đề)","a":"P ⇒ Q ≡ ¬P ∨ Q","b":"Luật kéo theo","opts":["Luật De Morgan","Luật kéo theo","Luật phân phối","Luật phủ định kép","Luật phần tử bù"],"ans":1,"n":57},{"id":"T58","g":1,"title":"Nhóm 2 — Luật biến đổi tương đương (logic mệnh đề)","a":"A ∨ (B ∧ C) ≡ (A ∨ B) ∧ (A ∨ C)","b":"Luật phân phối","opts":["Luật De Morgan","Luật kéo theo","Luật phân phối","Luật phủ định kép","Luật phần tử bù"],"ans":2,"n":58},{"id":"T59","g":1,"title":"Nhóm 2 — Luật biến đổi tương đương (logic mệnh đề)","a":"¬¬P ≡ P","b":"Luật phủ định kép","opts":["Luật De Morgan","Luật kéo theo","Luật phân phối","Luật phủ định kép","Luật phần tử bù"],"ans":3,"n":59},{"id":"T60","g":1,"title":"Nhóm 2 — Luật biến đổi tương đương (logic mệnh đề)","a":"P ∨ ¬P ≡ True","b":"Luật phần tử bù","opts":["Luật De Morgan","Luật kéo theo","Luật phân phối","Luật phủ định kép","Luật phần tử bù"],"ans":4,"n":60},{"id":"T61","g":2,"title":"Nhóm 3 — Luật suy diễn","a":"p ⇒ q, p ⊢ q","b":"Modus Ponens","opts":["Modus Ponens","Modus Tollens","Tam đoạn luận giả định","Luật cộng (Addition)","Luật rút gọn (Simplification)"],"ans":0,"n":61},{"id":"T62","g":2,"title":"Nhóm 3 — Luật suy diễn","a":"p ⇒ q, ¬q ⊢ ¬p","b":"Modus Tollens","opts":["Modus Ponens","Modus Tollens","Tam đoạn luận giả định","Luật cộng (Addition)","Luật rút gọn (Simplification)"],"ans":1,"n":62},{"id":"T63","g":2,"title":"Nhóm 3 — Luật suy diễn","a":"p ⇒ q, q ⇒ r ⊢ p ⇒ r","b":"Tam đoạn luận giả định","opts":["Modus Ponens","Modus Tollens","Tam đoạn luận giả định","Luật cộng (Addition)","Luật rút gọn (Simplification)"],"ans":2,"n":63},{"id":"T64","g":2,"title":"Nhóm 3 — Luật suy diễn","a":"p ⊢ p ∨ q","b":"Luật cộng (Addition)","opts":["Modus Ponens","Modus Tollens","Tam đoạn luận giả định","Luật cộng (Addition)","Luật rút gọn (Simplification)"],"ans":3,"n":64},{"id":"T65","g":2,"title":"Nhóm 3 — Luật suy diễn","a":"p ∧ q ⊢ p","b":"Luật rút gọn (Simplification)","opts":["Modus Ponens","Modus Tollens","Tam đoạn luận giả định","Luật cộng (Addition)","Luật rút gọn (Simplification)"],"ans":4,"n":65},{"id":"T66","g":3,"title":"Nhóm 4 — Chuyển ngôn ngữ tự nhiên sang logic vị từ (SV(x): sinh viên; CC(x): chăm chỉ; HB(x): có học bổng)","a":"Mọi sinh viên chăm chỉ đều có học bổng","b":"∀x (SV(x) ∧ CC(x) ⇒ HB(x))","opts":["∀x (SV(x) ∧ CC(x) ⇒ HB(x))","∃x (SV(x) ∧ CC(x) ∧ ¬HB(x))","∀x (SV(x) ⇒ ¬HB(x))","∃x (SV(x) ∧ HB(x))","∀x (SV(x) ⇒ CC(x) ∨ HB(x))"],"ans":0,"n":66},{"id":"T67","g":3,"title":"Nhóm 4 — Chuyển ngôn ngữ tự nhiên sang logic vị từ (SV(x): sinh viên; CC(x): chăm chỉ; HB(x): có học bổng)","a":"Có sinh viên chăm chỉ nhưng không có học bổng","b":"∃x (SV(x) ∧ CC(x) ∧ ¬HB(x))","opts":["∀x (SV(x) ∧ CC(x) ⇒ HB(x))","∃x (SV(x) ∧ CC(x) ∧ ¬HB(x))","∀x (SV(x) ⇒ ¬HB(x))","∃x (SV(x) ∧ HB(x))","∀x (SV(x) ⇒ CC(x) ∨ HB(x))"],"ans":1,"n":67},{"id":"T68","g":3,"title":"Nhóm 4 — Chuyển ngôn ngữ tự nhiên sang logic vị từ (SV(x): sinh viên; CC(x): chăm chỉ; HB(x): có học bổng)","a":"Không sinh viên nào có học bổng","b":"∀x (SV(x) ⇒ ¬HB(x))","opts":["∀x (SV(x) ∧ CC(x) ⇒ HB(x))","∃x (SV(x) ∧ CC(x) ∧ ¬HB(x))","∀x (SV(x) ⇒ ¬HB(x))","∃x (SV(x) ∧ HB(x))","∀x (SV(x) ⇒ CC(x) ∨ HB(x))"],"ans":2,"n":68},{"id":"T69","g":3,"title":"Nhóm 4 — Chuyển ngôn ngữ tự nhiên sang logic vị từ (SV(x): sinh viên; CC(x): chăm chỉ; HB(x): có học bổng)","a":"Có sinh viên có học bổng","b":"∃x (SV(x) ∧ HB(x))","opts":["∀x (SV(x) ∧ CC(x) ⇒ HB(x))","∃x (SV(x) ∧ CC(x) ∧ ¬HB(x))","∀x (SV(x) ⇒ ¬HB(x))","∃x (SV(x) ∧ HB(x))","∀x (SV(x) ⇒ CC(x) ∨ HB(x))"],"ans":3,"n":69},{"id":"T70","g":3,"title":"Nhóm 4 — Chuyển ngôn ngữ tự nhiên sang logic vị từ (SV(x): sinh viên; CC(x): chăm chỉ; HB(x): có học bổng)","a":"Mọi sinh viên đều chăm chỉ hoặc có học bổng","b":"∀x (SV(x) ⇒ CC(x) ∨ HB(x))","opts":["∀x (SV(x) ∧ CC(x) ⇒ HB(x))","∃x (SV(x) ∧ CC(x) ∧ ¬HB(x))","∀x (SV(x) ⇒ ¬HB(x))","∃x (SV(x) ∧ HB(x))","∀x (SV(x) ⇒ CC(x) ∨ HB(x))"],"ans":4,"n":70},{"id":"T71","g":4,"title":"Nhóm 5 — Máy học và cây quyết định","a":"Học có giám sát","b":"Mỗi ví dụ học có kèm nhãn lớp (đáp án mong muốn)","opts":["Mỗi ví dụ học có kèm nhãn lớp (đáp án mong muốn)","Ví dụ không có nhãn, thường dùng để phân cụm","Tác nhân tương tác với môi trường, nhận thưởng/phạt để cải thiện hành động","Thể hiện kết quả phân loại cuối cùng","Nhóm đã thuần nhất, không còn lẫn lộn kết quả"],"ans":0,"n":71},{"id":"T72","g":4,"title":"Nhóm 5 — Máy học và cây quyết định","a":"Học không giám sát","b":"Ví dụ không có nhãn, thường dùng để phân cụm","opts":["Mỗi ví dụ học có kèm nhãn lớp (đáp án mong muốn)","Ví dụ không có nhãn, thường dùng để phân cụm","Tác nhân tương tác với môi trường, nhận thưởng/phạt để cải thiện hành động","Thể hiện kết quả phân loại cuối cùng","Nhóm đã thuần nhất, không còn lẫn lộn kết quả"],"ans":1,"n":72},{"id":"T73","g":4,"title":"Nhóm 5 — Máy học và cây quyết định","a":"Học tăng cường","b":"Tác nhân tương tác với môi trường, nhận thưởng/phạt để cải thiện hành động","opts":["Mỗi ví dụ học có kèm nhãn lớp (đáp án mong muốn)","Ví dụ không có nhãn, thường dùng để phân cụm","Tác nhân tương tác với môi trường, nhận thưởng/phạt để cải thiện hành động","Thể hiện kết quả phân loại cuối cùng","Nhóm đã thuần nhất, không còn lẫn lộn kết quả"],"ans":2,"n":73},{"id":"T74","g":4,"title":"Nhóm 5 — Máy học và cây quyết định","a":"Nút lá của cây quyết định","b":"Thể hiện kết quả phân loại cuối cùng","opts":["Mỗi ví dụ học có kèm nhãn lớp (đáp án mong muốn)","Ví dụ không có nhãn, thường dùng để phân cụm","Tác nhân tương tác với môi trường, nhận thưởng/phạt để cải thiện hành động","Thể hiện kết quả phân loại cuối cùng","Nhóm đã thuần nhất, không còn lẫn lộn kết quả"],"ans":3,"n":74},{"id":"T75","g":4,"title":"Nhóm 5 — Máy học và cây quyết định","a":"Vector đơn vị (Quinlan)","b":"Nhóm đã thuần nhất, không còn lẫn lộn kết quả","opts":["Mỗi ví dụ học có kèm nhãn lớp (đáp án mong muốn)","Ví dụ không có nhãn, thường dùng để phân cụm","Tác nhân tương tác với môi trường, nhận thưởng/phạt để cải thiện hành động","Thể hiện kết quả phân loại cuối cùng","Nhóm đã thuần nhất, không còn lẫn lộn kết quả"],"ans":4,"n":75},{"id":"T76","g":5,"title":"Nhóm 6 — Mạng nơ-ron nhân tạo","a":"Lớp đầu vào (input layer)","b":"Nhận dữ liệu ban đầu đưa vào mạng","opts":["Nhận dữ liệu ban đầu đưa vào mạng","Thực hiện tính toán, trích xuất đặc trưng phức tạp từ dữ liệu","Được điều chỉnh trong quá trình học để giảm sai số","Quyết định nơ-ron có “kích hoạt” và truyền tín hiệu đi hay không","Lan truyền sai số từ đầu ra ngược về để cập nhật trọng số"],"ans":0,"n":76},{"id":"T77","g":5,"title":"Nhóm 6 — Mạng nơ-ron nhân tạo","a":"Lớp ẩn (hidden layer)","b":"Thực hiện tính toán, trích xuất đặc trưng phức tạp từ dữ liệu","opts":["Nhận dữ liệu ban đầu đưa vào mạng","Thực hiện tính toán, trích xuất đặc trưng phức tạp từ dữ liệu","Được điều chỉnh trong quá trình học để giảm sai số","Quyết định nơ-ron có “kích hoạt” và truyền tín hiệu đi hay không","Lan truyền sai số từ đầu ra ngược về để cập nhật trọng số"],"ans":1,"n":77},{"id":"T78","g":5,"title":"Nhóm 6 — Mạng nơ-ron nhân tạo","a":"Trọng số (weight)","b":"Được điều chỉnh trong quá trình học để giảm sai số","opts":["Nhận dữ liệu ban đầu đưa vào mạng","Thực hiện tính toán, trích xuất đặc trưng phức tạp từ dữ liệu","Được điều chỉnh trong quá trình học để giảm sai số","Quyết định nơ-ron có “kích hoạt” và truyền tín hiệu đi hay không","Lan truyền sai số từ đầu ra ngược về để cập nhật trọng số"],"ans":2,"n":78},{"id":"T79","g":5,"title":"Nhóm 6 — Mạng nơ-ron nhân tạo","a":"Hàm kích hoạt (Sigmoid, ReLU…)","b":"Quyết định nơ-ron có “kích hoạt” và truyền tín hiệu đi hay không","opts":["Nhận dữ liệu ban đầu đưa vào mạng","Thực hiện tính toán, trích xuất đặc trưng phức tạp từ dữ liệu","Được điều chỉnh trong quá trình học để giảm sai số","Quyết định nơ-ron có “kích hoạt” và truyền tín hiệu đi hay không","Lan truyền sai số từ đầu ra ngược về để cập nhật trọng số"],"ans":3,"n":79},{"id":"T80","g":5,"title":"Nhóm 6 — Mạng nơ-ron nhân tạo","a":"Lan truyền ngược (backpropagation)","b":"Lan truyền sai số từ đầu ra ngược về để cập nhật trọng số","opts":["Nhận dữ liệu ban đầu đưa vào mạng","Thực hiện tính toán, trích xuất đặc trưng phức tạp từ dữ liệu","Được điều chỉnh trong quá trình học để giảm sai số","Quyết định nơ-ron có “kích hoạt” và truyền tín hiệu đi hay không","Lan truyền sai số từ đầu ra ngược về để cập nhật trọng số"],"ans":4,"n":80}]};
+const CFG={total:50,nMcq:10,nFill:20,nMatch:20,minutes:30,maxAttempts:2,maxViolations:2,perQ:0.2,penalty:1.0,reviewAfterLast:false};
+const $=id=>document.getElementById(id);
+function rng(seed){let a=seed>>>0;return()=>{a+=0x6D2B79F5;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(arr,r){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function norm(s){return String(s).toLowerCase().normalize("NFC").replace(/[\s.,;:()\[\]{}"'“”`]+/g,"").replace(/[⇒→]/g,"=>").replace(/->/g,"=>").replace(/\^\(?d\)?/g,"^d")}
+function buildPaper(seed){
+  const r=rng(seed);
+  const m=shuffle(BANK.mcq,r).slice(0,CFG.nMcq).map(q=>{const idx=shuffle([0,1,2,3],r);return{type:"mcq",q,order:idx}});
+  const f=shuffle(BANK.fill,r).slice(0,CFG.nFill).map(q=>({type:"fill",q}));
+  const gs=shuffle([0,1,2,3,4,5],r).slice(0,CFG.nMatch/5);const t=[];
+  gs.forEach((g,gi)=>{const bo=shuffle([0,1,2,3,4],r);shuffle(BANK.match.filter(x=>x.g===g),r).forEach(q=>t.push({type:"match",q,bo,gi,first:t.length%5===0}))});
+  return[...m,...f,...t];
+}
+function isCorrect(it,v){
+  if(v==null||v==="")return false;
+  if(it.type==="mcq")return Number(v)===it.q.a;
+  if(it.type==="match")return Number(v)===it.q.ans;
+  const x=norm(v);return it.q.acc.some(a=>norm(a)===x);
+}
+function fmt(x){return(Math.round(x*100)/100).toString().replace(".",",")}
+
+let db=null,user=null,uid=null,docRef=null,rec=null,isTeacher=false;
+let paper=[],answers={},cur=null,timer=null,running=false,lastV=0;
+const LS=()=>"ttnt50_"+uid;
+function lsGet(){try{return JSON.parse(localStorage.getItem(LS())||"{}")}catch(e){return{}}}
+function lsSet(o){try{localStorage.setItem(LS(),JSON.stringify(o))}catch(e){}}
+
+async function init(){
+  try{user=await claude.use("user");db=await claude.use("db")}catch(e){}
+  if(!db||!user){$("homeMsg").textContent="Cần đăng nhập tài khoản Claude và được cấp quyền truy cập trang này để làm bài. Hãy đăng nhập rồi tải lại trang.";return}
+  try{uid=await user.id();isTeacher=(await user.canEdit())===true}catch(e){}
+  if(!uid){$("homeMsg").textContent="Không xác định được tài khoản. Hãy đăng nhập và tải lại trang.";return}
+  docRef=db.doc("attempts/"+uid);
+  await loadRec(true);
+  $("homeMsg").classList.add("hidden");$("homeForm").classList.remove("hidden");
+  if(isTeacher)loadTeacher();
+  refreshHome();
+  const open=(rec.attempts||[]).find(a=>a.status==="started");
+  if(open){
+    if(Date.now()>=open.startedAt+CFG.minutes*60000){await finalize(open,"timeout",true)}
+    else{$("btnResume").classList.remove("hidden");$("btnStart").classList.add("hidden")}
+  }
+}
+async function loadRec(fresh){
+  let s=null;try{s=await docRef.get()}catch(e){}
+  rec=(s&&s.exists)?JSON.parse(JSON.stringify(s.data())):{name:"",cls:"",attempts:[]};
+  if(!rec.attempts)rec.attempts=[];
+}
+async function saveRec(){await docRef.set(rec)}
+function refreshHome(){
+  $("inName").value=rec.name||$("inName").value;$("inCls").value=rec.cls||$("inCls").value;
+  const used=rec.attempts.length,left=CFG.maxAttempts-used;
+  $("attInfo").innerHTML="Số lần đã làm: <b>"+used+"/"+CFG.maxAttempts+"</b>"+(left>0?" — còn <b>"+left+"</b> lần.":" — <b>đã hết lượt làm bài</b>.");
+  $("btnStart").disabled=left<=0;
+  const done=rec.attempts.filter(a=>a.status==="submitted");
+  const p=$("prev");
+  if(done.length){p.classList.remove("hidden");p.innerHTML="<h3 style='margin:16px 0 6px'>Kết quả các lần đã làm</h3><table><tr><th>Lần</th><th>Đúng</th><th>Vi phạm</th><th>Điểm</th></tr>"+done.map(a=>"<tr><td>"+a.n+"</td><td>"+a.correct+"/"+CFG.total+"</td><td>"+a.violations+"</td><td><b>"+fmt(a.score)+"</b></td></tr>").join("")+"</table>";
+    if(CFG.reviewAfterLast&&rec.attempts.length>=CFG.maxAttempts&&!rec.attempts.some(a=>a.status==="started")){p.innerHTML+="<div class='row'><button class='sec' id='btnRev'>Xem lại đáp án lần gần nhất</button></div>";$("btnRev").onclick=()=>showResult(done[done.length-1],true)}
+  }
+}
+async function start(){
+  const name=$("inName").value.trim(),cls=$("inCls").value.trim();
+  if(!name||!cls){alert_("Vui lòng nhập họ tên và lớp/mã sinh viên.");return}
+  $("btnStart").disabled=true;
+  await loadRec(true);
+  if(rec.attempts.length>=CFG.maxAttempts){refreshHome();return}
+  rec.name=name;rec.cls=cls;
+  const a={n:rec.attempts.length+1,seed:Math.floor(Math.random()*2147483647),startedAt:Date.now(),status:"started",violations:0};
+  rec.attempts.push(a);
+  try{await saveRec()}catch(e){rec.attempts.pop();$("btnStart").disabled=false;alert_("Không lưu được lượt làm bài, hãy thử lại.");return}
+  lsSet({n:a.n,answers:{}});
+  begin(a);
+}
+function alert_(t){$("confTxt").textContent=t;$("btnYes").textContent="Đã hiểu";$("btnNo").classList.add("hidden");$("btnYes").onclick=()=>{$("mdConfirm").classList.remove("on")};$("mdConfirm").classList.add("on")}
+function begin(a){
+  cur=a;paper=buildPaper(a.seed);const st=lsGet();answers=(st.n===a.n&&st.answers)||{};
+  $("sHome").classList.add("hidden");$("sResult").classList.add("hidden");$("sTest").classList.remove("hidden");$("bar").classList.remove("hidden");
+  $("who").textContent=rec.name;renderPaper();updateVio();running=true;
+  tick();timer=setInterval(tick,500);window.scrollTo(0,0);
+}
+function renderPaper(){
+  const P=$("paper");P.innerHTML="";let n=0;
+  const heads={mcq:"PHẦN I — Chọn một đáp án đúng ("+CFG.nMcq+" câu)",fill:"PHẦN II — Điền từ vào chỗ trống ("+CFG.nFill+" câu)",match:"PHẦN III — Nối đáp án ("+CFG.nMatch+" câu)"};
+  const sub={mcq:"",fill:"",match:"Có 4 nhóm, mỗi nhóm 5 cặp: chọn chữ cái ở Cột B tương ứng với từng mục ở Cột A."};
+  let last="";
+  paper.forEach((it,i)=>{
+    if(it.type!==last){last=it.type;const h=document.createElement("div");h.className="part";h.textContent=heads[it.type];P.appendChild(h);if(sub[it.type]){const s=document.createElement("div");s.className="hint";s.textContent=sub[it.type];P.appendChild(s)}}
+    let host=P;
+    if(it.type==="match"){
+      if(it.first){const g=document.createElement("div");g.className="grp";g.id="g"+it.gi;
+        const h=document.createElement("h3");h.textContent="Nhóm "+(it.gi+1)+" — "+it.q.title.replace(/^Nhóm \d+ — /,"");g.appendChild(h);
+        const bl=document.createElement("div");bl.className="bl";const bt=document.createElement("div");bt.className="hint";bt.textContent="Cột B (chọn chữ cái tương ứng cho mỗi mục ở Cột A):";bl.appendChild(bt);
+        it.bo.forEach((oi,k)=>{const x=document.createElement("div");const bb=document.createElement("b");bb.textContent="abcde"[k]+". ";x.appendChild(bb);x.appendChild(document.createTextNode(it.q.opts[oi]));bl.appendChild(x)});
+        g.appendChild(bl);P.appendChild(g)}
+      host=document.getElementById("g"+it.gi);
+    }
+    const d=document.createElement("div");d.className="q";d.id="q"+i;
+    const t=document.createElement("div");const nn=document.createElement("span");nn.className="n";nn.textContent="Câu "+(i+1)+". ";t.appendChild(nn);
+    if(it.type==="fill"){
+      const parts=it.q.q.split("______");t.appendChild(document.createTextNode(parts[0]));
+      const inp=document.createElement("input");inp.type="text";inp.className="blank";inp.autocomplete="off";inp.setAttribute("aria-label","Câu "+(i+1));inp.value=answers[i]||"";
+      inp.oninput=()=>{answers[i]=inp.value;persist()};t.appendChild(inp);t.appendChild(document.createTextNode(parts.slice(1).join("______")));d.appendChild(t);
+    }else if(it.type==="match"){
+      t.appendChild(document.createTextNode(it.q.a));d.appendChild(t);
+      const cs=document.createElement("div");cs.className="chips";
+      it.bo.forEach((oi,k)=>{const l=document.createElement("label");l.className="chip";const r=document.createElement("input");r.type="radio";r.name="r"+i;r.value=oi;r.setAttribute("aria-label","Chọn "+"abcde"[k]);
+        if(String(answers[i])===String(oi))r.checked=true;r.onchange=()=>{answers[i]=oi;persist()};
+        const sp=document.createElement("span");sp.textContent="abcde"[k];l.appendChild(r);l.appendChild(sp);cs.appendChild(l)});
+      d.appendChild(cs);
+    }else{
+      t.appendChild(document.createTextNode(it.q.q));d.appendChild(t);
+      it.order.forEach((oi,k)=>{
+        const l=document.createElement("label");l.className="opt";const r=document.createElement("input");r.type="radio";r.name="r"+i;r.value=oi;
+        if(String(answers[i])===String(oi)){r.checked=true;l.classList.add("sel")}
+        r.onchange=()=>{answers[i]=oi;d.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel"));l.classList.add("sel");persist()};
+        const sp=document.createElement("span");sp.textContent="ABCD"[k]+". "+it.q.o[oi];
+        l.appendChild(r);l.appendChild(sp);d.appendChild(l);
+      });
+    }
+
+    // Hiện đáp án đúng ngay dưới từng câu.
+    const answerDiv=document.createElement("div");
+    answerDiv.className="rv ok";
+    if(it.type==="mcq"){
+      const correctLetter="ABCD"[it.order.indexOf(it.q.a)];
+      answerDiv.textContent="Đáp án đúng: "+correctLetter+". "+it.q.o[it.q.a];
+    }else if(it.type==="fill"){
+      answerDiv.textContent="Đáp án đúng: "+it.q.disp;
+    }else{
+      const correctLetter="abcde"[it.bo.indexOf(it.q.ans)];
+      answerDiv.textContent="Đáp án đúng: "+correctLetter+". "+it.q.opts[it.q.ans];
+    }
+    d.appendChild(answerDiv);
+    host.appendChild(d);
+  });
+  persist();
+}
+function persist(){
+  if(running)lsSet({n:cur.n,answers});
+  const c=paper.filter((_,i)=>answers[i]!=null&&String(answers[i]).trim()!=="").length;
+  $("cnt").textContent=c+"/"+CFG.total+" câu";$("pg").style.width=(c/CFG.total*100)+"%";$("unans").textContent=c<CFG.total?"Còn "+(CFG.total-c)+" câu chưa trả lời":"";
+}
+function tick(){
+  const left=cur.startedAt+CFG.minutes*60000-Date.now();
+  if(left<=0){$("clock").textContent="00:00";submit("timeout");return}
+  const s=Math.ceil(left/1000);$("clock").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+  $("clock").classList.toggle("low",s<=300);
+}
+function updateVio(){$("vio").textContent="Vi phạm: "+cur.violations+"/"+CFG.maxViolations}
+function violation(){
+  if(!running)return;const now=Date.now();if(now-lastV<1500)return;lastV=now;
+  cur.violations++;updateVio();
+  if(cur.violations>=CFG.maxViolations){submit("violation");return}
+  $("warnTxt").innerHTML="Bạn đã rời khỏi màn hình bài thi. Đây là <b>vi phạm lần "+cur.violations+"/"+CFG.maxViolations+"</b>: bị trừ <b>10%</b> số điểm tối đa (1 điểm). Nếu vi phạm thêm một lần nữa, bài sẽ bị <b>nộp ngay</b>.";
+  $("mdWarn").classList.add("on");
+  saveRec().catch(()=>{});
+}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)violation()});
+window.addEventListener("blur",()=>violation());
+$("btnWarnOk").onclick=()=>$("mdWarn").classList.remove("on");
+
+function grade(a,pp,ans){
+  let c=0;const by={mcq:0,fill:0,match:0};
+  pp.forEach((it,i)=>{if(isCorrect(it,ans[i])){c++;by[it.type]++}});
+  const raw=c*CFG.perQ,pen=a.violations*CFG.penalty;
+  return{correct:c,by,raw,pen,score:Math.max(0,raw-pen)};
+}
+let submitting=false;
+async function submit(reason){
+  if(submitting)return;submitting=true;running=false;clearInterval(timer);
+  $("mdWarn").classList.remove("on");$("mdConfirm").classList.remove("on");
+  await finalize(cur,reason,false);submitting=false;
+}
+async function finalize(a,reason,fromLoad){
+  const pp=buildPaper(a.seed);const st=lsGet();const ans=(fromLoad?((st.n===a.n&&st.answers)||{}):answers);
+  const g=grade(a,pp,ans);
+  Object.assign(a,{status:"submitted",submittedAt:Date.now(),reason,correct:g.correct,by:g.by,raw:g.raw,penalty:g.pen,score:g.score,answers:ans});
+  try{await loadRec_keep(a);await saveRec()}catch(e){}
+  lsSet({});
+  if(!fromLoad)showResult(a,!CFG.reviewAfterLast?true:(rec.attempts.length>=CFG.maxAttempts));
+  else{$("btnResume").classList.add("hidden");$("btnStart").classList.remove("hidden");refreshHome()}
+}
+async function loadRec_keep(a){/* rec already holds this attempt object */}
+function showResult(a,review){
+  $("bar").classList.add("hidden");$("sTest").classList.add("hidden");$("sHome").classList.add("hidden");
+  const R=$("sResult");R.classList.remove("hidden");
+  const why={submit:"Bạn đã nộp bài.",timeout:"Hết thời gian — bài được nộp tự động.",violation:"Bài bị nộp ngay do vi phạm lần "+CFG.maxViolations+"."}[a.reason]||"";
+  const left=CFG.maxAttempts-rec.attempts.length;
+  let h="<h1>Kết quả bài làm</h1><div class='card'><div class='mut'>"+esc(rec.name)+" · "+esc(rec.cls)+" · lần "+a.n+"/"+CFG.maxAttempts+"</div><p>"+why+"</p><div class='score'>"+fmt(a.score)+"<span class='mut' style='font-size:1.2rem'> / 10</span></div>"+
+   "<table style='margin-top:14px'><tr><td>Số câu đúng</td><td><b>"+a.correct+"/"+CFG.total+"</b> (Phần I: "+a.by.mcq+"/"+CFG.nMcq+" · Phần II: "+a.by.fill+"/"+CFG.nFill+" · Phần III: "+a.by.match+"/"+CFG.nMatch+")</td></tr>"+
+   "<tr><td>Điểm trước khi trừ</td><td>"+fmt(a.raw)+"</td></tr><tr><td>Vi phạm</td><td>"+a.violations+" lần → trừ "+fmt(a.penalty)+" điểm</td></tr></table>"+
+   "<div class='row'>"+(left>0?"<button id='btnAgain'>Về trang chính ("+left+" lần làm còn lại)</button>":"<span class='mut'>Bạn đã dùng hết số lần làm bài.</span>")+"</div>"+
+   (review?"":(left>0?"<p class='mut' style='margin-top:12px'>Đáp án chi tiết sẽ hiển thị sau khi bạn dùng hết lượt làm bài.</p>":""))+"</div>";
+  if(review&&a.answers){
+    const pp=buildPaper(a.seed);h+="<h2>Xem lại bài làm</h2>";
+    pp.forEach((it,i)=>{
+      const v=a.answers[i],ok=isCorrect(it,v);let given="(chưa trả lời)",right="";
+      if(it.type==="mcq"){if(v!=null)given=it.q.o[v];right=it.q.o[it.q.a]+" — "+it.q.e}
+      else if(it.type==="match"){if(v!=null)given=it.q.opts[v];right=it.q.opts[it.q.ans]}
+      else{if(v)given=v;right=it.q.disp}
+      const text=it.type==="mcq"?it.q.q:it.type==="fill"?it.q.q.replace("______","……"):it.q.a;
+      h+="<div class='q "+(ok?"ok":"bad")+"'><span class='n'>Câu "+(i+1)+".</span> "+esc(text)+"<div class='rv "+(ok?"ok":"bad")+"'>Bạn chọn: "+esc(given)+(ok?" ✓":"<br>Đáp án đúng: "+esc(right))+"</div></div>";
+    });
+  }
+  R.innerHTML=h;window.scrollTo(0,0);
+  const b=$("btnAgain");if(b)b.onclick=()=>{R.classList.add("hidden");$("sHome").classList.remove("hidden");refreshHome();if(isTeacher)loadTeacher()};
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function loadTeacher(){
+  $("teacher").classList.remove("hidden");
+  try{
+    const s=await db.collection("attempts").get();const rows=[];
+    s.docs.forEach(d=>{const x=d.data();(x.attempts||[]).forEach(a=>rows.push({name:x.name,cls:x.cls,...a}))});
+    rows.sort((p,q)=>(p.cls||"").localeCompare(q.cls||"")||(p.name||"").localeCompare(q.name||"")||p.n-q.n);
+    $("tbl").innerHTML=rows.length?"<table><tr><th>Họ tên</th><th>Lớp/MSV</th><th>Lần</th><th>Đúng</th><th>Vi phạm</th><th>Điểm</th><th>Trạng thái</th></tr>"+rows.map(a=>"<tr><td>"+esc(a.name||"")+"</td><td>"+esc(a.cls||"")+"</td><td>"+a.n+"</td><td>"+(a.correct??"–")+"</td><td>"+a.violations+"</td><td>"+(a.score!=null?"<b>"+fmt(a.score)+"</b>":"–")+"</td><td>"+(a.status==="submitted"?(a.reason==="violation"?"Nộp do vi phạm":a.reason==="timeout"?"Hết giờ":"Đã nộp"):"Đang làm")+"</td></tr>").join("")+"</table>":"Chưa có bài làm nào.";
+  }catch(e){$("tbl").textContent="Không tải được bảng điểm."}
+}
+$("btnStart").onclick=start;
+$("btnResume").onclick=()=>{const a=rec.attempts.find(x=>x.status==="started");if(a)begin(a)};
+$("btnSubmit").onclick=()=>{const c=Object.keys(answers).filter(k=>String(answers[k]).trim()!=="").length;$("confTxt").textContent=c<CFG.total?"Bạn còn "+(CFG.total-c)+" câu chưa trả lời. Nộp bài bây giờ?":"Bạn đã trả lời đủ "+CFG.total+" câu. Nộp bài?";$("btnYes").textContent="Nộp bài";$("btnNo").classList.remove("hidden");$("btnYes").onclick=()=>submit("submit");$("mdConfirm").classList.add("on")};
+$("btnNo").onclick=()=>$("mdConfirm").classList.remove("on");
+init();
+</script>
+</body>
+</html>
