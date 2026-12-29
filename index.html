@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Kiểm tra gỡ điểm</title>
+<meta name="claude:search" content="Trang kiểm tra gỡ điểm môn Trí tuệ nhân tạo bằng tiếng Việt, tự chấm. Có 3 bài: thuật toán tìm kiếm, logic vị từ, cây quyết định và mạng nơ-ron. Mỗi lần làm lấy ngẫu nhiên 2 câu, sinh viên điền từng bước giải rồi nộp một lần, có giám sát rời màn hình. Giao diện giấy thi mực tím, chấm bút đỏ. Quiz, đề thi, phiếu điểm.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Patrick+Hand&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17131f);--ink:light-dark(#1d1729,#ece8f4);--mut:light-dark(#5f5870,#aaa2bd);--pur:light-dark(#4a2c8f,#b9a2f5);--band:light-dark(#4a2c8f,#2d1d57);--line:light-dark(#d5cee4,#40375a);--soft:light-dark(#f3effb,#221b31);--red:light-dark(#cf1f2e,#ff7d85);--redbg:light-dark(#fdecee,#3d1c26);--ok:light-dark(#1b6fb3,#84c3f7);--on:light-dark(#fff,#17131f);--hand:"Patrick Hand","Be Vietnam Pro",cursive}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2{font-size:26px;line-height:1.2}h3{font-size:18px;line-height:1.4}
+button{font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;min-height:44px;padding:10px 18px;border-radius:6px;border:1.5px solid var(--pur);background:none;color:var(--pur);cursor:pointer}
+button.pri{background:var(--pur);color:var(--on)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}.hand{font:21px var(--hand);color:var(--pur)}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{background:var(--band);color:#fff;padding:36px max(5vw,16px) 40px}.top>div,.wrap{max-width:1180px;margin:auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.06;font-weight:700}.top p{margin-top:12px;max-width:62ch;color:#e4dcf8}
+.who{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;max-width:720px}.who label{flex:1 1 220px;font-size:14px;color:#e4dcf8}
+.who input{display:block;width:100%;height:48px;margin-top:4px;border:0;border-bottom:2px dotted #cbbcf2;background:#ffffff1a;color:#fff;padding:0 10px;font:22px var(--hand);border-radius:4px 4px 0 0}
+#need{font-weight:600;color:#ffd0d4;min-height:26px;margin-top:8px}
+.wrap{padding:32px 16px 60px}.papers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.paper{border:1.5px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.paper svg{display:block;width:100%;height:150px;background:var(--soft);stroke:var(--pur);fill:none;stroke-width:2.5}.paper svg .x{fill:var(--red);stroke:var(--red)}.paper svg .o{fill:var(--bg)}.paper svg text{fill:var(--pur);stroke:none;font:42px var(--hand);text-anchor:middle}
+.paper .in{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}.paper h2{font-size:22px}.paper .in p{font-size:15px;color:var(--mut)}.paper button{margin-top:auto}
+.last{font:22px/1.3 var(--hand);color:var(--red)!important}
+.rules{margin-top:34px;border-top:3px solid var(--pur);padding-top:20px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:10px 40px}.rules ul{margin:0;padding-left:20px}.rules li{margin-bottom:6px}
+@media(max-width:860px){.papers,.rules{grid-template-columns:minmax(0,1fr)}.paper svg{height:120px}}
+</style>
+<div id="home">
+<header class="top"><div><h1>Kiểm tra gỡ điểm</h1><p style="max-width:none">Ba bài ứng với ba chương, cần gỡ bài nào thì vào bài đó. <span style="display:inline-block">Mỗi lần làm gồm 2 câu ngẫu nhiên, 10 điểm.</span></p>
+<div class="who"><label>Họ và tên<input id="name" autocomplete="off"></label><label>Mã sinh viên<input id="mssv" autocomplete="off"></label></div><p id="need" role="alert"></p></div></header>
+<div class="wrap"><div class="papers">
+<section class="paper"><svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M160 28 90 74M160 28 230 74M90 74 55 122M90 74 125 122M230 74 195 122M230 74 265 122"/><g class="o"><circle cx="160" cy="28" r="14"/><circle cx="90" cy="74" r="14"/><circle cx="230" cy="74" r="14"/><circle cx="55" cy="122" r="14"/><circle cx="125" cy="122" r="14"/><circle cx="265" cy="122" r="14"/></g><circle class="x" cx="195" cy="122" r="14"/></svg><div class="in"><h2>Bài 1: Các thuật toán tìm kiếm</h2><p>DFS, BFS, tốt nhất đầu tiên, leo đồi, A*, nhánh cận, minimax, cắt tỉa alpha-beta. Mỗi lần gặp 2 thuật toán khác nhau.</p><p class="last" id="l1"></p><button class="pri" id="go1">Làm bài 1</button></div></section>
+<section class="paper"><svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><text x="160" y="64">∀x (P(x) → Q(x))</text><path d="M60 88H260"/><text x="160" y="130">¬P(a) ∨ Q(a)</text></svg><div class="in"><h2>Bài 2: Logic vị từ</h2><p>Câu 1: chuyển phát biểu sang logic vị từ rồi chứng minh bác bỏ, suy diễn tiến hoặc suy diễn lùi. Câu 2: tối ưu cơ sở tri thức.</p><p class="last" id="l2"></p><button class="pri" id="go2">Làm bài 2</button></div></section>
+<section class="paper"><svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M70 40 160 30M70 40 160 75M70 40 160 120M70 110 160 30M70 110 160 75M70 110 160 120M160 30 250 75M160 75 250 75M160 120 250 75"/><g class="o"><circle cx="70" cy="40" r="14"/><circle cx="70" cy="110" r="14"/><circle cx="160" cy="30" r="14"/><circle cx="160" cy="75" r="14"/><circle cx="160" cy="120" r="14"/></g><circle class="x" cx="250" cy="75" r="14"/></svg><div class="in"><h2>Bài 3: Cây quyết định và mạng nơ-ron</h2><p>Câu 1: dựng cây từ bảng 12 mẫu, viết luật, dự đoán. Câu 2: đề xuất phương án cho một bài toán thực tế.</p><p class="last" id="l3"></p><button class="pri" id="go3">Làm bài 3</button></div></section>
+</div>
+<div class="rules"><h2>Quy định làm bài</h2><ul><li>Bài làm ở chế độ toàn màn hình. Làm ý nào trước cũng được, ô bỏ trống tính 0 điểm, nộp một lần duy nhất.</li><li>Rời màn hình làm bài (thoát toàn màn hình, chuyển thẻ, mở cửa sổ khác, tải lại hoặc đóng trang) là <b>vi phạm, trừ 10% số điểm</b>.</li><li><b>Vi phạm lần thứ hai thì máy thu bài và chấm ngay</b>, tổng cộng trừ 20% số điểm.</li><li>Hãy tắt thông báo và các ứng dụng khác trước khi bắt đầu.</li></ul></div></div></div>
+<style>
+#bar{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
+#bar .r1{max-width:1180px;margin:auto;padding:8px 16px 0;display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap}#bar b{flex:1 1 90px;line-height:1.3}#sub{white-space:nowrap}@media(max-width:480px){#bar b,#vio{font-size:14px}#bar .r1{gap:8px 10px}#sub{padding:8px 12px}}#vio{font-weight:600;color:var(--mut)}#vio.bad{color:var(--red)}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:8px max(16px,calc(50vw - 574px))}#nav span{flex:none;align-self:center;font-weight:600;font-size:14px;margin:0 4px 0 6px}
+#nav button{flex:none;padding:4px 12px;min-width:44px;font-size:15px;border-color:var(--line);color:var(--ink)}#nav .part{border-color:var(--pur);color:var(--pur)}#nav .full{background:var(--pur);border-color:var(--pur);color:var(--on)}#nav .bad{border-color:var(--red);color:var(--red)}
+.q{max-width:1180px;margin:auto;padding:28px 16px 10px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px 36px;scroll-margin-top:110px}.q+.q{border-top:3px solid var(--pur);margin-top:36px}
+.de p,.de ol,.de ul{margin:10px 0 0}.de ol,.de ul{padding-left:22px}.de ol ul{margin-top:0}.ref{margin:14px 0 6px}
+@media(min-width:1000px){.q{grid-template-columns:minmax(0,1fr) 430px;grid-template-rows:auto 1fr}.ref{grid-column:2;grid-row:1/3;margin:0}.ref>div{position:sticky;top:124px;max-height:calc(100vh - 140px);overflow:auto}#fab{display:none!important}}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.35}th,td{border:1px solid var(--line);padding:7px 6px;text-align:center}th{background:var(--soft);font-weight:600}
+.data tbody tr{cursor:pointer}.data tr.on td{background:light-dark(#fff3a8,#5a4c12)}.kb td{text-align:left;padding:7px 10px}.kb td:first-child{font-weight:600;width:34%}.kb td:first-child:not(:only-child){white-space:normal}
+.tip{font-size:14px;color:var(--mut);margin-top:8px;overflow-wrap:anywhere}
+.gr{display:block;width:100%;max-width:520px;margin:auto}.gr .e{stroke:var(--mut);stroke-width:1.6}.gr marker path{fill:var(--mut)}.gr rect{fill:var(--bg)}.gr circle{fill:var(--bg);stroke:var(--pur);stroke-width:2}.gr .t circle{stroke:var(--red);stroke-width:3}
+.gr text{fill:var(--ink);font:600 16px "Be Vietnam Pro",sans-serif;text-anchor:middle}.gr .h{font-size:11.5px;font-weight:500}.gr .w{font-size:14px;fill:var(--red)}.gr .lfv rect{fill:var(--soft);stroke:var(--pur)}.gr .lfv text{font-size:14px}.gr .ix,.gr .lv{font-size:11.5px!important;font-weight:500;fill:var(--mut)}.gr .lv{text-anchor:start}
+@media(max-width:480px){.data{font-size:13px}.data th,.data td{padding:6px 2px}}
+#fab{position:fixed;right:16px;bottom:16px;z-index:5;box-shadow:0 4px 16px #0005}
+dialog{border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:min(560px,calc(100vw - 20px));max-height:88vh;padding:16px;margin:auto}dialog::backdrop{background:#000a}
+#warn{border:3px solid var(--red)}#warn p{margin-top:12px}#warn button{margin-top:16px}#warn::backdrop{background:var(--bg)}
+.st{border:1.5px solid var(--line);border-radius:8px;margin-top:16px;scroll-margin-top:120px}.st>.h{display:flex;gap:12px;align-items:baseline;justify-content:space-between;padding:12px 18px;background:var(--soft);border-radius:7px 7px 0 0}
+.pt{flex:none;white-space:nowrap;font-weight:600;color:var(--pur)}.pt.r{color:var(--red);font:24px/1 var(--hand)}
+.bd{padding:6px 18px 18px}.bd>p,.bd>div,.bd>ul,.bd>table{margin-top:12px}.bd .ln{line-height:2.7}.th{padding-left:20px;margin-bottom:0}
+.f{display:inline-block;height:38px;border:0;border-bottom:2px solid var(--pur);background:var(--soft);color:var(--pur);border-radius:4px 4px 0 0;font:21px var(--hand);text-align:center;padding:0 6px;vertical-align:middle;margin:3px 2px;max-width:100%}
+td .f{margin:0}select.f{text-align:left;padding:0 4px;font-size:19px}select.f option{background:var(--bg);color:var(--ink)}.f:disabled{opacity:1;-webkit-text-fill-color:currentColor}
+.f.ok{border-color:var(--ok);color:var(--ok)}.f.no{border-color:var(--red);color:var(--red);background:var(--redbg);text-decoration:line-through}
+.rad{display:block;line-height:1.5}.rad label{display:flex;gap:10px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:6px;margin-top:6px;cursor:pointer;min-height:44px}.rad input{width:20px;height:20px;flex:none;accent-color:var(--pur)}.rad label.ok{border:2px solid var(--ok);color:var(--ok)}.rad label.no{border:2px solid var(--red);color:var(--red);text-decoration:line-through}.bd>div>.rad{margin-bottom:16px}
+.key{color:var(--red);font:21px/1.4 var(--hand);margin:0 6px 0 2px}
+.at{border-top:1px solid var(--line);padding-top:10px}.at .v{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px}.at .v>span:first-child{flex:0 0 auto;min-width:210px}.kd{padding-left:20px}
+.fr{white-space:nowrap}.mir{display:inline-block;min-width:22px;text-align:center;font:21px var(--hand);color:var(--pur)}.sum{background:var(--soft);padding:6px 14px;border-radius:6px}.eg{color:var(--mut)}
+.tree ul{list-style:none;margin:0 0 0 20px;padding:0;border-left:2px solid var(--line)}.tree li{padding:5px 0 5px 16px;position:relative}.tree li::before{content:"";position:absolute;left:0;top:26px;width:14px;border-top:2px solid var(--line)}
+.nd{display:inline-block;border:1.5px solid var(--pur);border-radius:6px;padding:3px 10px;font-weight:600;background:var(--bg)}.br{font-weight:600;margin-right:4px}.lf{font-weight:600;color:var(--pur);white-space:nowrap}.sel td:first-child,.sel th:first-child{text-align:left}
+#end{max-width:1180px;margin:28px auto 100px;padding:0 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}#gom{color:var(--red);font-weight:500}
+#fin{max-width:1148px;margin:28px auto 0;border:2px solid var(--red);border-radius:8px;padding:22px}.big{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}.big strong{font:76px/1 var(--hand);color:var(--red);transform:rotate(-4deg)}
+#fin .r{display:grid;grid-template-columns:minmax(0,1fr) 90px 82px;gap:10px;align-items:center;font-size:15px;padding:5px 0}#fin i{display:block;height:10px;background:var(--soft);border-radius:2px;overflow:hidden}#fin i>s{display:block;height:100%;background:var(--red)}#fin .r>span:last-child{text-align:right}#fin h3{margin-top:14px}.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+@media(max-width:1180px){#fin{margin-inline:16px}}@media(max-width:480px){.at .v>span:first-child{min-width:100%}.bd{padding-inline:12px}.tr th,.tr td{padding:6px 3px}}
+</style>
+<div id="exam" hidden><div id="bar"><div class="r1"><b id="ttl"></b><span id="vio"></span><button id="sub" class="pri">Nộp bài</button><button id="back">Về trang chủ</button></div><nav id="nav" aria-label="Các ý trong bài"></nav></div>
+<div id="fin" hidden></div><div id="qs"></div><div id="end"><button id="sub2" class="pri">Nộp bài</button><span id="gom" role="status"></span></div><button id="fab" class="pri">Xem đề</button></div>
+<dialog id="dlg"><div id="dref"></div><p style="margin-top:10px"><button id="dx">Đóng</button></p></dialog>
+<dialog id="warn"><h2 id="wt"></h2><p id="wm"></p><button id="wb" class="pri"></button></dialog>
+<script src="engine.js"></script><script src="ch1.js"></script><script src="ch2.js"></script><script src="ch3.js"></script><script src="app.js"></script>
+</body></html>
